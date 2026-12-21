@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Острівець для Android — My Good UI</title>
+<meta name="description" content="Dynamic Island біля камери на Android: годинник, погода, музика, нотатка, скопійоване та анімація Face ID на екрані блокування.">
+<meta name="theme-color" content="#3d62c9">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#000;color:#fff;font:17px/1.55 system-ui,Roboto,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:560px;margin:0 auto;padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+video{display:block;width:100%;aspect-ratio:392/340;background:#8b6fd0;border-radius:0 0 34px 34px}
+.in{padding:26px 22px 0}
+h1{font-size:clamp(32px,9.5vw,44px);line-height:1.08;letter-spacing:-.025em;font-weight:650;text-wrap:balance}
+h2{font-size:23px;line-height:1.2;letter-spacing:-.01em;font-weight:650;margin:44px 0 16px}
+p{color:#b4b4bc}
+h1+p{margin-top:12px}
+.dl{display:flex;align-items:center;justify-content:center;min-height:58px;margin-top:22px;border-radius:29px;background:#fff;color:#000;font-size:18px;font-weight:650;text-decoration:none}
+.dl:active{opacity:.8}
+.small{font-size:14.5px;margin-top:10px;text-align:center}
+ol{list-style:none;padding:0;counter-reset:n}
+li{counter-increment:n;position:relative;padding:0 0 22px 50px}
+li:before{content:counter(n);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:17px;background:#2c2c2e;font-weight:650;text-align:center;line-height:34px}
+li:not(:last-child):after{content:"";position:absolute;left:16px;top:40px;bottom:6px;width:2px;border-radius:1px;background:#2c2c2e}
+b{display:block;color:#fff;font-weight:600;line-height:34px}
+.note{background:#1c1c1e;border-radius:22px;padding:18px 20px}
+.note p+p{margin-top:10px}
+a{color:#6cb8ff;text-underline-offset:3px}
+:focus-visible{outline:3px solid #6cb8ff;outline-offset:3px;border-radius:8px}
+</style>
+</head>
+<body>
+<main>
+  <video id="v" src="island.mp4?v=11" poster="island.jpg?v=11" muted loop playsinline aria-label="Острівець перевіряє обличчя, показує галочку, відкриває замок і розгортається у вікно"></video>
+  <div class="in">
+    <h1>Острівець біля камери вашого Android</h1>
+    <p>Очі й погода завжди вгорі, поверх усіх програм. Торкніться, і відкриється вікно з годинником, прогнозом, музикою, інструментами, нотаткою та скопійованими текстами. На екрані блокування він показує замок і Face ID.</p>
+    <a class="dl" href="MyGoodUI-Island.apk?v=11" download>Завантажити для Android</a>
+    <p class="small">Версія 1.1, APK 0,2 МБ. Android 10 і новіші.</p>
+
+    <h2>Як увімкнути</h2>
+    <ol>
+      <li><b>Відкрийте завантажений файл</b><p>Телефон попросить дозволити встановлення з цього браузера. Погодьтеся, якщо довіряєте цьому сайту.</p></li>
+      <li><b>Увімкніть острівець</b><p>У програмі натисніть «Відкрити спеціальні можливості», знайдіть «Острівець My Good UI» і ввімкніть.</p></li>
+      <li><b>Якщо перемикач сірий</b><p>Відкрийте «Про застосунок», натисніть три крапки вгорі, потім «Дозволити обмежені налаштування». Після цього повторіть крок 2.</p></li>
+      <li><b>На Xiaomi, Redmi та POCO</b><p>Увімкніть для нього автозапуск і батарею «Без обмежень», інакше система закриє острівець.</p></li>
+    </ol>
+
+    <h2>Що нового у версії 1.1</h2>
+    <div class="note">
+      <p>Острівець рухається плавно й більше не закриває значків телефона.</p>
+      <p>Нова вкладка: ліхтарик, знімок екрана, замок, звук, гучність і таймер, який іде просто в капсулі.</p>
+      <p>Показує назву нової пісні, підключені навушники й низький заряд.</p>
+      <p>Нове меню з живим переглядом: обличчя, колір, обідок, розміри, характер руху, вкладки та жести.</p>
+    </div>
+
+    <h2>Що варто знати</h2>
+    <div class="note">
+      <p>Обличчя перевіряє сам телефон. Острівець лише показує результат, тому безпека блокування не змінюється.</p>
+      <p>Нотатки й скопійовані тексти лишаються на телефоні. В інтернет іде тільки назва міста й координати для погоди.</p>
+      <p>Android показує програмам скопійоване, лише коли їхнє вікно відкрите. Тому новий текст з'являється, коли ви відкриваєте острівець.</p>
+    </div>
+
+    <h2>iPhone або без встановлення</h2>
+    <p><a href="web/">Відкрити веб-версію</a>. Вона працює в браузері, але не може бути поверх інших програм.</p>
+  </div>
+</main>
+<script>
+const v = document.getElementById('v');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {});
+</script>
+</body>
+</html>
